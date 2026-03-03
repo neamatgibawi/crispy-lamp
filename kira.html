@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+    <head><title>important quiz</title>
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            background: #fdf6f0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 120px;
+            overflow: hidden;
+        }
+    h1 {
+        font-weight: normal;
+        font-size: 28px;
+        color: #444;
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 15px;
+        font-size: 18px;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover{
+        transform: scale(1.05);
+    }
+
+    #result {
+        margin-top: 40px;
+        font-size: 20px;
+        color: #555;
+        min-height: 40px;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(0px, 0px); }
+         20% { transform: translate(-10px, 5px); }
+         40% { transform: translate(10px, -5px); }
+         60% { transform: translate(-8px, 3px); }
+        80% { transform: translate(8px, -3px); }
+        100% { transform: translate(0px, 0px); }
+    }
+
+    .shake {
+        animation: shake 0.4s ease;
+    }
+
+    .particle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: black;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .confetti {
+        position: absolute;
+        width: 8px;
+        height: 12px;
+        pointer-events: none;
+    }
+    </style>
+    </head>
+
+    <body>
+        <h1>who is stinkier?</h1>
+        <button onclick="explode()">kira 🐶🦮</button>
+        <button onclick="confetti()">nina</button>
+
+        <div id="result"></div>
+
+        <script>
+            function explode() {
+                document.getElementById("result").innerHTML =
+                "wow.<br>kira is offended.";
+
+                document.body.classList.add("shake");
+                 setTimeout(() => {
+                      document.body.classList.remove("shake");
+                 }, 400);
+
+                 document.body.style.background = "#ffdede";
+                 setTimeout(() => {
+                      document.body.style.background = "#fdf6f0";
+               }, 200);
+
+               for(let i = 0; i < 120; i++)
+               {
+                const particle = document.createElement("div");
+                particle.classList.add("particle");
+
+                const x = window.innerWidth / 2;
+                const y = window.innerHeight / 2;
+
+                particle.style.left = x + "px";
+                particle.style.top = y + "px";
+
+                document.body.appendChild(particle);
+
+                const angle = Math.random() * 2 * Math.PI;
+                const velocity = Math.random() * 350;
+
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity;
+
+                 particle.animate([
+                      { transform: "translate(0,0)", opacity: 1 },
+                      { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }
+                    ], {
+                          duration: 700,
+                          easing: "ease-out"
+                     });
+
+                    setTimeout(() => particle.remove(), 700);
+                }
+            }
+
+        function confetti() {
+
+        document.getElementById("result").innerHTML =
+        "correct answer.<br>kira approves.";
+
+        const colors = ["#ffb3c6", "#bde0fe", "#caffbf", "#ffc6ff"];
+
+    for (let i = 0; i < 150; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti");
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-10px";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        document.body.appendChild(piece);
+
+        piece.animate([
+         { transform: "translateY(0) rotate(0deg)" },
+        { transform: `translateY(100vh) rotate(${Math.random()*720}deg)` }
+        ], {
+             duration: Math.random() * 2000 + 2000,
+             easing: "linear"
+        });
+
+        setTimeout(() => piece.remove(), 4000);
+    }
+}
+        </script>
+    </body>
+
+
+</html>
